@@ -1,0 +1,8 @@
+{
+  "name": "property-saas",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "typecheck": "npm run typecheck -w @property-saas/shared && npm run typecheck -w @property-saas/web"
+  }
+}

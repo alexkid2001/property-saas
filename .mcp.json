@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "transport": {
+      "type": "stdio",
+      "command": "http",
+      "args": [
+        "supabase",
+        "https://mcp.supabase.com/mcp"
+      ],
+      "env": {}
+    },
+    "supabase": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp"
+    }
+  }
+}

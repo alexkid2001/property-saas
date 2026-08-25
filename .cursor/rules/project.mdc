@@ -1,0 +1,26 @@
+---
+description: Property SaaS project rules
+alwaysApply: true
+---
+
+Use the project architecture from docs/architecture.md.
+
+Do not invent new tech stack without approval.
+
+For UI:
+- use React + TypeScript
+- use simple, maintainable components
+- avoid overengineering
+- mobile-first where possible
+
+For backend:
+- validate all inputs
+- never expose service-role Supabase keys to frontend
+- use row-level security where needed
+
+Before editing:
+- identify the smallest set of files needed
+
+After editing:
+- explain what changed
+- mention any risks
