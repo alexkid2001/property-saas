@@ -1,8 +1,14 @@
 {
   "name": "property-saas",
   "private": true,
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "typecheck": "npm run typecheck -w @property-saas/shared && npm run typecheck -w @property-saas/web"
+  },
+  "overrides": {
+    "react-is": "18.3.1"
   }
 }

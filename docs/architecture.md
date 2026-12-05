@@ -33,7 +33,7 @@ service/Edge Function share a single source of truth with no duplication.
 | Database | Supabase (PostgreSQL) | Managed Postgres, Auth, Storage, RLS |
 | Auth | Supabase Auth | JWT sessions, social logins, MFA-ready |
 | File storage | Supabase Storage | Buckets with RLS policies |
-| Styling | Tailwind CSS | Utility-first, mobile-first |
+| UI and styling | Material UI (MUI) + Emotion | Default React components, accessible interactions, theme and `sx` styling |
 | State | React Server Components + SWR/React Query | Minimal client state |
 | Validation | Zod | Runtime + compile-time safety |
 | Tests | Vitest + React Testing Library | Unit and component tests |
@@ -283,7 +283,7 @@ apps/web/
 │   └── api/
 │       └── ...               # Thin wrappers only; prefer server actions
 ├── components/
-│   ├── ui/                   # Reusable primitives (Button, Input, Modal…)
+│   ├── ui/                   # App-specific compositions of MUI components
 │   ├── properties/
 │   ├── projects/
 │   ├── kanban/
