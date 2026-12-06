@@ -1,6 +1,9 @@
 # Week 1 — Technical Implementation Plan
 
-**Status:** Draft — no application code written yet
+**Status:** In progress — tasks 0, 3 and 4 done (app scaffold, Supabase clients + route guard, auth
+pages). Note: Next.js 16 renamed `middleware.ts` to `proxy.ts`; references below to `middleware.ts` mean
+`apps/web/proxy.ts`. The guard currently handles authentication only; the no-organization redirect to
+`/setup-organization` lands with task 5.
 **Source spec:** `docs/product/week-01.md`
 **Scope:** Authentication, User Profile, Organization (single-org-per-user), Property CRUD, and the
 authorization/RLS foundation everything else in the product will inherit.

@@ -28,7 +28,7 @@ service/Edge Function share a single source of truth with no duplication.
 
 | Layer | Choice | Reason |
 |---|---|---|
-| Frontend | Next.js 14 (App Router) + React | SSR, server actions, file-based routing |
+| Frontend | Next.js 16 (App Router) + React 19 | SSR, server actions, file-based routing |
 | Language | TypeScript (strict) | Type safety across front and back |
 | Database | Supabase (PostgreSQL) | Managed Postgres, Auth, Storage, RLS |
 | Auth | Supabase Auth | JWT sessions, social logins, MFA-ready |
@@ -264,6 +264,7 @@ Enforced at two layers:
 apps/web/
 ├── app/
 │   ├── (auth)/               # Login, signup, password reset
+│   ├── auth/callback/        # Email-confirmation PKCE code exchange
 │   ├── (app)/
 │   │   ├── layout.tsx        # Auth guard + org context
 │   │   ├── dashboard/
@@ -293,10 +294,12 @@ apps/web/
 ├── lib/
 │   ├── supabase/
 │   │   ├── client.ts         # Browser client (anon key only)
-│   │   └── server.ts         # Server client (service role — NEVER imported client-side)
+│   │   ├── server.ts         # Cookie-scoped session client (publishable key; RLS applies)
+│   │   └── proxy.ts          # Session refresh used by proxy.ts
+│   ├── auth/                 # Current-user helper, redirect rules
 │   ├── actions/              # Next.js server actions
 │   └── queries/              # Typed Supabase query helpers
-└── middleware.ts             # Auth redirect guard
+└── proxy.ts                  # Session refresh + auth redirect guard (Next 16's renamed middleware)
 ```
 
 ---
@@ -340,8 +343,9 @@ Bucket RLS checks `organization_id` from the path prefix against the user's org 
 
 ## Security Checklist
 
-- [ ] Service-role Supabase key only in server-side code (`lib/supabase/server.ts`)
-- [ ] Anon key only in browser client
+- [x] No service-role key in `apps/web`; server and browser clients both use the publishable key
+      so RLS always applies. Add a separate server-only admin client only when a real need appears.
+- [x] Publishable (anon) key only in browser client
 - [ ] All tables have RLS enabled
 - [ ] `organization_id` column on every tenant-scoped table
 - [ ] Input validation via Zod in all server actions

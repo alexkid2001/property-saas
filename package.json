@@ -6,9 +6,15 @@
     "packages/*"
   ],
   "scripts": {
+    "dev": "npm run dev -w @property-saas/web",
+    "build": "npm run build -w @property-saas/web",
+    "test": "npm run test -w @property-saas/web",
     "typecheck": "npm run typecheck -w @property-saas/shared && npm run typecheck -w @property-saas/web"
   },
   "overrides": {
-    "react-is": "18.3.1"
+    "react-is": "19.3.1"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
